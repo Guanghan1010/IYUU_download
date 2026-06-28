@@ -1,0 +1,20 @@
+name: Download IYUU Image
+on: [workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and Save Image
+        run: |
+          # 1. 拉取官方真实存在的最新基础环境镜像
+          docker pull iyuucn/iyuuplus:latest
+          
+          # 2. 将其打包为物理文件
+          docker save -o iyuu.tar iyuucn/iyuuplus:latest
+          
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iyuu-image
+          path: iyuu.tar
